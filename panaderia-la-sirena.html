@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panadería La Sirena | Pedidos Online Necochea</title>
+<style>
+  body {
+    font-family: 'Arial', sans-serif;
+    background-color: #fffaf4;
+    color: #333;
+    margin: 0;
+    padding: 0;
+  }
+  header {
+    background-color: #f4d88f;
+    padding: 30px 10px;
+    text-align: center;
+  }
+  h1 {
+    font-size: 2.4em;
+    margin: 0;
+  }
+  h2 {
+    font-weight: 400;
+    margin-top: 10px;
+  }
+  .container {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+  }
+  .btn {
+    display: inline-block;
+    background-color: #e29834;
+    color: #fff;
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-weight: bold;
+    margin: 15px 0;
+  }
+  .btn:hover {
+    background-color: #cc882f;
+  }
+  .flex {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .flex > div {
+    flex: 1 1 45%;
+    padding: 15px;
+    box-sizing: border-box;
+  }
+  form {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  }
+  input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+  }
+  button {
+    background-color: #e29834;
+    color: #fff;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #d1862d;
+  }
+  footer {
+    text-align: center;
+    font-size: 0.9em;
+    color: #666;
+    margin-top: 30px;
+    padding: 15px;
+  }
+  #chatbot {
+    background-color: #fff6e1;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 20px;
+  }
+  .bot-line {
+    background-color: #fbe3a2;
+    margin: 8px 0;
+    padding: 8px 10px;
+    border-radius: 6px;
+    text-align: left;
+  }
+  @media (max-width: 768px) {
+    .flex { flex-direction: column; }
+    .flex > div { flex: 1 1 100%; }
+  }
+</style>
+<script>
+  function sendToWhatsApp() {
+    const nombre = document.getElementById("nombre").value;
+    const pedido = document.getElementById("pedido").value;
+    const mensaje = encodeURIComponent(
+      `Hola, soy ${nombre}. Quiero hacer este pedido: ${pedido}`
+    );
+    window.open(`https://wa.me/5492262630000?text=${mensaje}`, "_blank");
+  }
+
+  function responderBot() {
+    const input = document.getElementById("botInput").value.toLowerCase();
+    const respuesta = document.getElementById("botResponse");
+
+    let r = "";
+    if (input.includes("precio") || input.includes("factura")) {
+      r = "Nuestros precios varían según el producto. El pan artesanal cuesta $2.000 el kilo y las facturas $3.500 la docena 🍞";
+    } else if (input.includes("hora") || input.includes("horario")) {
+      r = "Abrimos todos los días de 7:00 a 21:00 hs 🕒";
+    } else if (input.includes("direccion") || input.includes("dónde")) {
+      r = "Estamos en Calle 75 Nº 412, Necochea 📍";
+    } else if (input.includes("pedido")) {
+      r = "Podés hacer tu pedido por este mismo chat o tocando el botón de WhatsApp 💬";
+    } else {
+      r = "Perdón, no entendí. Puedo ayudarte con horarios, precios o pedidos 😊";
+    }
+
+    respuesta.innerHTML += `<div class='bot-line'><strong>Bot:</strong> ${r}</div>`;
+    document.getElementById("botInput").value = "";
+  }
+</script>
+</head>
+
+<body>
+
+<header>
+  <h1>Panadería La Sirena</h1>
+  <h2>Pan artesanal y tortas caseras en Necochea</h2>
+</header>
+
+<div class="container">
+
+  <div class="flex">
+    <div>
+      <h3>🥐 Hecho con amor desde 1988</h3>
+      <p>En <strong>La Sirena</strong> elaboramos pan artesanal, facturas, tortas y especialidades dulces con ingredientes frescos y recetas tradicionales.</p>
+      <ul>
+        <li>🚚 Envíos a domicilio sin cargo en zona céntrica</li>
+        <li>📱 Pedidos directos por WhatsApp</li>
+        <li>🎂 Tortas personalizadas con 24h de anticipación</li>
+      </ul>
+      <a class="btn" href="https://wa.me/5492262630000?text=Hola%20La%20Sirena!%20Quiero%20hacer%20un%20pedido." target="_blank">Hacer pedido por WhatsApp</a>
+    </div>
+
+    <div>
+      <h3>📋 Hacé tu pedido online</h3>
+      <form onsubmit="event.preventDefault(); sendToWhatsApp();">
+        <input type="text" id="nombre" placeholder="Tu nombre" required>
+        <textarea id="pedido" placeholder="Escribí tu pedido aquí..." rows="4" required></textarea>
+        <button type="submit">Enviar por WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="chatbot">
+    <h3>🤖 Asistente La Sirena</h3>
+    <div id="botResponse" class="bot-line"><strong>Bot:</strong> ¡Hola! Soy el asistente de La Sirena. Preguntame por <em>horarios</em>, <em>precios</em> o <em>dirección</em> 🥐</div>
+    <input type="text" id="botInput" placeholder="Escribí tu pregunta...">
+    <button onclick="responderBot()">Enviar</button>
+  </div>
+
+  <footer>
+    📍 Calle 75 Nº 412 — Necochea | ☎️ WhatsApp: +54 9 2262 63-0000  
+    <br>© 2025 Panadería La Sirena | Sistema de pedidos creado por Bruno.
+  </footer>
+
+</div>
+</body>
+</html>
